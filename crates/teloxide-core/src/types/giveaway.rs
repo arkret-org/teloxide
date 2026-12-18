@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::types::{Chat, CountryCode};
@@ -14,7 +14,7 @@ pub struct Giveaway {
     /// Point in time (Unix timestamp) when winners of the giveaway will be
     /// selected
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub winners_selection_date: DateTime<Utc>,
+    pub winners_selection_date: Timestamp,
 
     /// The number of users which are supposed to be selected as winners of the
     /// giveaway

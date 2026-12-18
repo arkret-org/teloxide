@@ -1,6 +1,6 @@
 use crate::types::{MessageEntity, PollType, Seconds, User};
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use derive_more::derive::From;
 use serde::{Deserialize, Serialize};
 
@@ -74,7 +74,7 @@ pub struct Poll {
 
     /// Point in time when the poll will be automatically closed.
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub close_date: Option<DateTime<Utc>>,
+    pub close_date: Option<Timestamp>,
 }
 
 /// This object contains information about one answer option in a poll.

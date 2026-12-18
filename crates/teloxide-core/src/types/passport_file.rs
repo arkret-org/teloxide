@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use derive_more::Deref;
 use serde::{Deserialize, Serialize};
 
@@ -21,5 +21,5 @@ pub struct PassportFile {
     /// Time when the file was uploaded.
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
     #[serde(rename = "file_date")]
-    pub date: DateTime<Utc>,
+    pub date: Timestamp,
 }

@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use derive_more::derive::From;
 use serde::{Deserialize, Serialize};
 
@@ -30,12 +30,12 @@ pub struct ChatBoost {
 
     /// Point in time (Unix timestamp) when the chat was boosted.
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub add_date: DateTime<Utc>,
+    pub add_date: Timestamp,
 
     /// Point in time (Unix timestamp) when the boost will automatically expire,
     /// unless the booster's Telegram Premium subscription is prolonged.
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub expiration_date: DateTime<Utc>,
+    pub expiration_date: Timestamp,
 
     /// Source of the added boost.
     pub source: ChatBoostSource,

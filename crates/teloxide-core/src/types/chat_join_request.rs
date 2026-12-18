@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::types::{Chat, ChatId, ChatInviteLink, User};
@@ -18,7 +18,7 @@ pub struct ChatJoinRequest {
     pub user_chat_id: ChatId,
     /// Date the request was sent in Unix time
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub date: DateTime<Utc>,
+    pub date: Timestamp,
     /// Bio of the user.
     pub bio: Option<String>,
     /// Chat invite link that was used by the user to send the join request

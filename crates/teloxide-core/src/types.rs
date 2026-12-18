@@ -409,31 +409,31 @@ use serde_with::with_prefix;
 // and ChatBoostSourceGiveaway
 with_prefix!(prefix_giveaway_message_id "giveaway_");
 
-/// Converts an `i64` timestamp to a `choro::DateTime`, producing serde error
+/// Converts an `i64` timestamp to a `Jiff timestamp`, producing serde error
 /// for invalid timestamps
 pub(crate) fn serde_timestamp<E: serde::de::Error>(
     timestamp: i64,
-) -> Result<chrono::DateTime<chrono::Utc>, E> {
-    chrono::DateTime::from_timestamp(timestamp, 0).ok_or_else(|| E::custom("invalid timestump"))
+) -> Result<jiff::Timestamp, E> {
+    jiff::Timestamp::from_second(timestamp).map_err(|error| E::custom(error.to_string()))
 }
 
 pub(crate) mod serde_opt_date_from_unix_timestamp {
-    use chrono::{DateTime, Utc};
+    use jiff::Timestamp;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use crate::types::serde_timestamp;
 
     pub(crate) fn serialize<S>(
-        this: &Option<DateTime<Utc>>,
+        this: &Option<Timestamp>,
         serializer: S,
     ) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
     {
-        this.map(|dt| dt.timestamp()).serialize(serializer)
+        this.map(|dt| (dt.as_nanosecond().div_euclid(1_000_000_000) as i64)).serialize(serializer)
     }
 
-    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Option<DateTime<Utc>>, D::Error>
+    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Option<Timestamp>, D::Error>
     where
         D: Deserializer<'de>,
     {
@@ -445,12 +445,12 @@ pub(crate) mod serde_opt_date_from_unix_timestamp {
         #[derive(Serialize, Deserialize)]
         struct Struct {
             #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-            date: Option<DateTime<Utc>>,
+            date: Option<Timestamp>,
         }
 
         {
             let json = r#"{"date":1}"#;
-            let expected = DateTime::from_timestamp(1, 0).unwrap();
+            let expected = jiff::Timestamp::from_second(1).unwrap();
 
             let Struct { date } = serde_json::from_str(json).unwrap();
             assert_eq!(date, Some(expected));
@@ -466,19 +466,19 @@ pub(crate) mod serde_opt_date_from_unix_timestamp {
 }
 
 pub(crate) mod serde_date_from_unix_timestamp {
-    use chrono::{DateTime, Utc};
+    use jiff::Timestamp;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use crate::types::serde_timestamp;
 
-    pub(crate) fn serialize<S>(this: &DateTime<Utc>, serializer: S) -> Result<S::Ok, S::Error>
+    pub(crate) fn serialize<S>(this: &Timestamp, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
     {
-        this.timestamp().serialize(serializer)
+        (this.as_nanosecond().div_euclid(1_000_000_000) as i64).serialize(serializer)
     }
 
-    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
+    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Timestamp, D::Error>
     where
         D: Deserializer<'de>,
     {

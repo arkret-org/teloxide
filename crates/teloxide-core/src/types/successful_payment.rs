@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use derive_more::derive::From;
 use serde::{Deserialize, Serialize};
 
@@ -40,7 +40,7 @@ pub struct SuccessfulPayment {
     /// Expiration date of the subscription, in Unix time; for recurring
     /// payments only.
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub subscription_expiration_date: Option<DateTime<Utc>>,
+    pub subscription_expiration_date: Option<Timestamp>,
 
     /// True, if the payment is a recurring payment for a subscription.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

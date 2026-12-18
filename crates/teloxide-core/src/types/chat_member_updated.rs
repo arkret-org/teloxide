@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::types::{Chat, ChatInviteLink, ChatMember, User};
@@ -17,7 +17,7 @@ pub struct ChatMemberUpdated {
 
     /// Date the change was done
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub date: DateTime<Utc>,
+    pub date: Timestamp,
 
     /// Previous information about the chat member
     pub old_chat_member: ChatMember,

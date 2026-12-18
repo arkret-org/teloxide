@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use chrono::Duration;
+use jiff::SignedDuration as Duration;
 use teloxide::{prelude::*, types::ChatPermissions, utils::command::BotCommands};
 
 // Derive BotCommands to parse text with a command into this enumeration.
@@ -132,8 +132,8 @@ fn calc_restrict_time(time: u64, unit: UnitOfTime) -> Duration {
     // FIXME: actually handle the case of too big integers correctly, instead of
     // unwrapping
     match unit {
-        UnitOfTime::Hours => Duration::try_hours(time as i64).unwrap(),
-        UnitOfTime::Minutes => Duration::try_minutes(time as i64).unwrap(),
-        UnitOfTime::Seconds => Duration::try_seconds(time as i64).unwrap(),
+        UnitOfTime::Hours => Duration::from_hours(time as i64),
+        UnitOfTime::Minutes => Duration::from_mins(time as i64),
+        UnitOfTime::Seconds => Duration::from_secs(time as i64),
     }
 }

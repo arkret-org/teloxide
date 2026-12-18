@@ -1,5 +1,5 @@
 use crate::types::{OwnedGiftId, UniqueGift};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 /// Describes a service message about a unique gift that was sent or received.
@@ -28,7 +28,7 @@ pub struct UniqueGiftInfo {
     /// Point in time when the gift can be transferred. If it is in the past,
     /// then the gift can be transferred now
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub next_transfer_date: Option<DateTime<Utc>>,
+    pub next_transfer_date: Option<Timestamp>,
 }
 
 /// Origin of the gift. Currently, either `Upgrade` for gifts upgraded from

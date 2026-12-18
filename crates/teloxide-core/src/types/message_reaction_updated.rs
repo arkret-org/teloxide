@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::types::{Chat, MaybeAnonymousUser, MessageId, ReactionType, User};
@@ -23,7 +23,7 @@ pub struct MessageReactionUpdated {
 
     /// Date of the change in Unix time
     #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
-    pub date: DateTime<Utc>,
+    pub date: Timestamp,
 
     /// Previous list of reaction types that were set by the user
     pub old_reaction: Vec<ReactionType>,

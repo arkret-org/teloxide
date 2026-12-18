@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use derive_more::derive::From;
 use serde::{Deserialize, Serialize};
 
@@ -86,7 +86,7 @@ pub struct ChatFullInfo {
     /// Expiration date of the emoji status of the chat or the other party in a
     /// private chat, in Unix time, if any
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub emoji_status_expiration_date: Option<DateTime<Utc>>,
+    pub emoji_status_expiration_date: Option<Timestamp>,
 
     /// True, if new chat members will have access to old messages; available
     /// only to chat administrators.
@@ -729,7 +729,7 @@ mod tests {
             profile_accent_color_id: None,
             profile_background_custom_emoji_id: None,
             emoji_status_custom_emoji_id: None,
-            emoji_status_expiration_date: DateTime::from_timestamp(1720708004, 0),
+            emoji_status_expiration_date: jiff::Timestamp::from_second(1720708004).ok(),
             has_visible_history: false,
             max_reaction_count: 0,
         };
@@ -791,7 +791,7 @@ mod tests {
             profile_accent_color_id: None,
             profile_background_custom_emoji_id: None,
             emoji_status_custom_emoji_id: None,
-            emoji_status_expiration_date: DateTime::from_timestamp(1720708004, 0),
+            emoji_status_expiration_date: jiff::Timestamp::from_second(1720708004).ok(),
             has_visible_history: false,
             max_reaction_count: 0,
         };

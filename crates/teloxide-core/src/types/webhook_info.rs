@@ -1,6 +1,6 @@
 use std::net::IpAddr;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::types::AllowedUpdate;
@@ -28,7 +28,7 @@ pub struct WebhookInfo {
     /// Time of the most recent error that happened when trying to
     /// deliver an update via webhook.
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub last_error_date: Option<DateTime<Utc>>,
+    pub last_error_date: Option<Timestamp>,
 
     /// Error message in human-readable format for the most recent error that
     /// happened when trying to deliver an update via webhook.
@@ -37,7 +37,7 @@ pub struct WebhookInfo {
     /// Time of the most recent error that happened when trying to synchronize
     /// available updates with Telegram data-centers.
     #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-    pub last_synchronization_error_date: Option<DateTime<Utc>>,
+    pub last_synchronization_error_date: Option<Timestamp>,
 
     /// Maximum allowed number of simultaneous HTTPS connections to the webhook
     /// for update delivery.

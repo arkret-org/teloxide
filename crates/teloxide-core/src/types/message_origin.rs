@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::types::{Chat, MessageId, User};
@@ -11,21 +11,21 @@ pub enum MessageOrigin {
     User {
         /// Date the message was sent originally in Unix time
         #[serde(default, with = "crate::types::serde_date_from_unix_timestamp")]
-        date: DateTime<Utc>,
+        date: Timestamp,
         /// User that sent the message originally
         sender_user: User,
     },
     HiddenUser {
         /// Date the message was sent originally in Unix time
         #[serde(default, with = "crate::types::serde_date_from_unix_timestamp")]
-        date: DateTime<Utc>,
+        date: Timestamp,
         /// Name of the user that sent the message originally
         sender_user_name: String,
     },
     Chat {
         /// Date the message was sent originally in Unix time
         #[serde(default, with = "crate::types::serde_date_from_unix_timestamp")]
-        date: DateTime<Utc>,
+        date: Timestamp,
         /// Chat that sent the message originally
         sender_chat: Chat,
         /// For messages originally sent by an anonymous chat administrator,
@@ -35,7 +35,7 @@ pub enum MessageOrigin {
     Channel {
         /// Date the message was sent originally in Unix time
         #[serde(default, with = "crate::types::serde_date_from_unix_timestamp")]
-        date: DateTime<Utc>,
+        date: Timestamp,
         /// Channel chat to which the message was originally sent
         chat: Chat,
         /// Unique message identifier inside the chat
@@ -47,7 +47,7 @@ pub enum MessageOrigin {
 }
 
 impl MessageOrigin {
-    pub fn date(&self) -> DateTime<Utc> {
+    pub fn date(&self) -> Timestamp {
         *match self {
             Self::User { date, .. } => date,
             Self::HiddenUser { date, .. } => date,
